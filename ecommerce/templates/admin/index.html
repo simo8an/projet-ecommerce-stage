@@ -1,0 +1,11 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+
+{% block content %}
+    {% if commande_button %}
+        <div style="text-align: center; margin: 20px 0;">
+            {{ commande_button|safe }}
+        </div>
+    {% endif %}
+    {{ block.super }}
+{% endblock %} 

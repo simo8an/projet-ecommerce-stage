@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}E-Commerce{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'base/style.css' %}">
+    <link rel="stylesheet" href="{% static 'base/customCursor.css' %}">
+    <script src="{% static 'base/customCursor.js' %}" defer></script>
+    <style>
+      .navbar {
+        background: #1a237e;
+        color: #fff;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 2.5vw;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        width: 100vw;
+        min-width: 100vw;
+        margin: 0;
+      }
+      .navbar-section { display: flex; align-items: center; }
+      .nav-logo { margin-right: 2.5rem; }
+      .nav-logo img { height: 60px; width: auto; display: block; }
+      .dropdown-categories { position: relative; margin-right: 2.5rem; }
+      .dropdown-btn { background: none; border: none; color: #fff; font-weight: bold; font-size: 1.2rem; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; cursor: pointer; padding: 0; }
+      .dropdown-btn .menu-icon { font-size: 2rem; }
+      .dropdown-btn .arrow-icon { font-size: 1.2rem; }
+      .dropdown-content { display: none; position: absolute; background: #fff; color: #1a237e; min-width: 220px; box-shadow: 0 8px 16px rgba(0,0,0,0.15); z-index: 1000; border-radius: 0.5rem; margin-top: 0.5rem; left: 0; }
+      .dropdown-categories:hover .dropdown-content { display: block; }
+      .dropdown-content a { color: #1a237e; padding: 0.9rem 1.5rem; display: block; text-decoration: none; font-weight: 500; }
+      .dropdown-content a:hover { background: #e3e6f3; }
+      .dropdown-categories.open .dropdown-content { display: block; }
+      .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; margin: 0 2.5rem 0 0; padding: 0; }
+      .nav-links a { color: #fff; text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: color 0.2s; }
+      .nav-links a:hover { color: #c5cae9; }
+      .nav-cart { margin-right: 2.5rem; }
+      .nav-cart a { display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 50%; width: 54px; height: 54px; box-shadow: 0 2px 8px rgba(0,0,0,0.10); position: relative; }
+      .nav-cart a .cart-badge { position: absolute; top: 8px; right: 8px; background: #e53935; color: #fff; border-radius: 50%; padding: 0.1em 0.7em; font-size: 1.1rem; font-weight: bold; z-index: 2; }
+      .nav-cart a .cart-icon-img { width: 32px; height: 32px; }
+      .nav-user { color: #222; font-weight: 500; margin-right: 1.5rem; margin-left: 0.5rem; }
+      .nav-logout { color: #fff; font-weight: bold; margin-right: 1.5rem; }
+      .nav-auth { display: flex; align-items: center; gap: 1rem; }
+      .nav-auth a { color: #fff; font-weight: bold; text-decoration: none; font-size: 1.1rem; padding: 0.3em 1em; border-radius: 6px; transition: background 0.2s; }
+      .nav-auth a:hover { background: #3949ab; }
+      @media (max-width: 1100px) {
+        .nav-links { gap: 1.2rem; margin-right: 1rem; }
+        .nav-cart, .nav-user, .nav-logout, .nav-auth { margin-right: 1rem; }
+      }
+      @media (max-width: 900px) {
+        .navbar { flex-wrap: wrap; }
+        .nav-links { gap: 0.7rem; }
+      }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-section">
+            <div class="nav-logo">
+                <a href="{% url 'accueil' %}">
+                    <img src="{% static 'base/logo/start consultig.png' %}" alt="Start Consulting Logo">
+                </a>
+            </div>
+            <div class="dropdown-categories">
+                <button class="dropdown-btn" id="dropdownCategoriesBtn" type="button" aria-haspopup="true" aria-expanded="false">
+                    <span class="menu-icon">&#9776;</span>
+                    <span>Browse Categories</span>
+                    <span class="arrow-icon">&#9662;</span>
+                </button>
+                <div class="dropdown-content" id="dropdownCategoriesContent">
+                    <a href="{% url 'category_detail' slug='ordinateurs-portables' %}">Ordinateurs portables <span class="cat-arrow">&#8250;</span></a>
+                    <a href="{% url 'category_detail' slug='smartphones' %}">Smartphones <span class="cat-arrow">&#8250;</span></a>
+                    <a href="{% url 'category_detail' slug='accessoires-informatique' %}">Accessoires informatique <span class="cat-arrow">&#8250;</span></a>
+                </div>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{% url 'accueil' %}">Accueil</a></li>
+            <li><a href="{% url 'home' %}">Produits</a></li>
+            <li><a href="{% url 'about' %}">À propos</a></li>
+            <li><a href="{% url 'contact' %}">Contactez-nous</a></li>
+        </ul>
+        <div class="navbar-section">
+            <div class="nav-cart">
+                <a href="{% url 'cart_detail' %}" title="Panier">
+                    <img src="https://img.icons8.com/ios-filled/40/1a237e/shopping-cart.png" alt="Panier" class="cart-icon-img">
+                    <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+                </a>
+            </div>
+            {% if user.is_authenticated %}
+                <span class="nav-user">Bienvenue, {{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="nav-logout">Déconnexion</a>
+            {% else %}
+                <div class="nav-auth">
+                    <a href="{% url 'login' %}">Se connecter</a>
+                    <a href="{% url 'register' %}">S'inscrire</a>
+                </div>
+            {% endif %}
+        </div>
+        <div class="navbar-section" style="margin-left: 1.5rem;">
+      <div class="social-icons" style="background: #1a237e; border-radius: 8px; padding: 0.3em 1.2em; display: flex; align-items: center; gap: 1.1em;">
+        <a href="https://facebook.com" target="_blank" style="color: white; font-size: 1.7em;" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com" target="_blank" style="color: white; font-size: 1.7em;" title="X"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank" style="color: white; font-size: 1.7em;" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com" target="_blank" style="color: white; font-size: 1.7em;" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://pinterest.com" target="_blank" style="color: white; font-size: 1.7em;" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    </nav>
+
+    <main>
+        {% if messages %}
+            <div class="alert-container">
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 start_consulting – </p>
+            <p>Adresse : Centre d’affaire ICHRAK, immeuble 29, 2éme étage, N°13, ROUTE EL jadida – Casablanca<br>
+            <a href="mailto:direction.manal@gmail.com" style="color:#fff;text-decoration:underline;">direction.manal@gmail.com</a></p>
+        </div>
+    </footer>
+    <script>
+    function updateCartBadge() {
+        const badge = document.getElementById('cart-badge');
+        if (!badge) {
+            return;
+        }
+        
+        fetch("{% url 'cart_count' %}")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok: ' + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.count > 0) {
+                    badge.textContent = data.count;
+                    badge.style.display = 'block';
+                } else {
+                    badge.textContent = '0';
+                    badge.style.display = 'none';
+                }
+            })
+            .catch(error => {
+                // Hide badge on error
+                badge.style.display = 'none';
+            });
+    }
+    
+    // Make function globally available
+    window.updateCartBadge = updateCartBadge;
+    
+    // Call updateCartBadge() on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCartBadge();
+    });
+    </script>
+    <!-- Add Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+  var btn = document.getElementById('dropdownCategoriesBtn');
+  var content = document.getElementById('dropdownCategoriesContent');
+  var wrapper = btn.closest('.dropdown-categories');
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    wrapper.classList.toggle('open');
+    btn.setAttribute('aria-expanded', wrapper.classList.contains('open'));
+  });
+  document.addEventListener('click', function(e) {
+    if (!wrapper.contains(e.target)) {
+      wrapper.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+.ai-cursor {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 120, 215, 0.2);
+  border: 2px solid #0078d7;
+  box-shadow: 0 0 12px 2px rgba(0,120,215,0.15);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s cubic-bezier(.4,2,.6,1), background 0.2s, border 0.2s;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+.ai-cursor.product-hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  background: rgba(0, 120, 215, 0.4);
+  border-color: #005fa3;
+}
+.ai-cursor.magnifier {
+  background: radial-gradient(circle at 60% 40%, #fff 40%, #0078d7 100%);
+  border-color: #0078d7;
+}
+.ai-cursor.pulse {
+  animation: cursorPulse 0.3s;
+}
+@keyframes cursorPulse {
+  0% { box-shadow: 0 0 0 0 #0078d7; }
+  100% { box-shadow: 0 0 16px 8px rgba(0,120,215,0); }
+}
+.product-price.price-animate {
+  animation: priceTag 0.5s;
+  color: #0078d7;
+  font-weight: bold;
+}
+@keyframes priceTag {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.2) rotate(-5deg); }
+  100% { transform: scale(1); }
+}
+.quick-view-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+.quick-view-modal .modal-content {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 350px;
+  width: 90vw;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  text-align: center;
+  position: relative;
+}
+.quick-view-modal img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+.quick-view-modal h3 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.quick-view-modal .modal-price {
+  color: #0078d7;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+.quick-view-modal .modal-add {
+  background: linear-gradient(90deg,#0078d7,#005fa3);
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.quick-view-modal .modal-add:hover {
+  background: linear-gradient(90deg,#005fa3,#0078d7);
+}
+.quick-view-modal .close-modal {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #888;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .ai-cursor { display: none; }
+  .quick-view-modal .modal-content { padding: 1rem; }
+} 

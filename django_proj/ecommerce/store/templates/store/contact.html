@@ -1,0 +1,33 @@
+{% extends 'base/base.html' %}
+{% block title %}Contactez-nous{% endblock %}
+{% block content %}
+<div class="contact-container">
+  <h1>Contactez-nous</h1>
+  <p>Une question ? Un conseil ? Remplissez le formulaire ci-dessous, notre équipe vous répondra rapidement.</p>
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert success">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+  <form method="post" class="contact-form">
+    {% csrf_token %}
+    <div>
+      {{ form.name.label_tag }}{{ form.name }}
+      {% for error in form.name.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+    </div>
+    <div>
+      {{ form.email.label_tag }}{{ form.email }}
+      {% for error in form.email.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+    </div>
+    <div>
+      {{ form.subject.label_tag }}{{ form.subject }}
+      {% for error in form.subject.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+    </div>
+    <div>
+      {{ form.message.label_tag }}{{ form.message }}
+      {% for error in form.message.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+    </div>
+    <button type="submit" class="btn">Envoyer</button>
+  </form>
+</div>
+{% endblock %} 

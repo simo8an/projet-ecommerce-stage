@@ -1,0 +1,24 @@
+{% extends 'base/base.html' %}
+{% block title %}Accueil - Boutique Informatique{% endblock %}
+{% block content %}
+    <h1>Bienvenue sur la Boutique Informatique</h1>
+    <p>Découvrez nos produits high-tech au meilleur prix !</p>
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="{% url 'product_detail' product.id %}">
+                {% if product.image %}
+                  <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                  <img src="https://via.placeholder.com/300x200?text=Pas+de+photo" alt="Image par défaut">
+                {% endif %}
+            </a>
+            <h3>{{ product.name }}</h3>
+            <div class="price">{{ product.price }} €</div>
+            <a href="{% url 'product_detail' product.id %}" class="btn">Voir produit</a>
+        </div>
+        {% empty %}
+        <p>Aucun produit disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+{% endblock %} 

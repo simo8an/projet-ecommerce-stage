@@ -1,0 +1,166 @@
+[
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "Ordinateurs portables",
+      "slug": "ordinateurs-portables"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "Smartphones",
+      "slug": "smartphones"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 3,
+    "fields": {
+      "name": "Accessoires",
+      "slug": "accessoires"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "name": "MacBook Air M2",
+      "description": "Ordinateur portable Apple ultra-fin avec puce M2, 8 Go RAM, 256 Go SSD.",
+      "price": "1299.00",
+      "stock": 15,
+      "category": 1,
+      "image": "https://store-images.apple.com/macbook-air-m2.jpg",
+      "available": true,
+      "slug": "macbook-air-m2"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "name": "Dell XPS 13",
+      "description": "Ultrabook Dell XPS 13, écran InfinityEdge, Intel i7, 16 Go RAM, 512 Go SSD.",
+      "price": "1499.00",
+      "stock": 10,
+      "category": 1,
+      "image": "https://images.dell.com/xps-13.jpg",
+      "available": true,
+      "slug": "dell-xps-13"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 3,
+    "fields": {
+      "name": "iPhone 14 Pro",
+      "description": "Apple iPhone 14 Pro, 128 Go, écran Super Retina XDR, triple caméra.",
+      "price": "1199.00",
+      "stock": 20,
+      "category": 2,
+      "image": "https://store-images.apple.com/iphone-14-pro.jpg",
+      "available": true,
+      "slug": "iphone-14-pro"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 4,
+    "fields": {
+      "name": "Samsung Galaxy S23",
+      "description": "Smartphone Samsung Galaxy S23, 256 Go, écran AMOLED, triple caméra.",
+      "price": "999.00",
+      "stock": 18,
+      "category": 2,
+      "image": "https://images.samsung.com/galaxy-s23.jpg",
+      "available": true,
+      "slug": "samsung-galaxy-s23"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 5,
+    "fields": {
+      "name": "Casque Bose QC45",
+      "description": "Casque sans fil à réduction de bruit Bose QuietComfort 45.",
+      "price": "329.00",
+      "stock": 25,
+      "category": 3,
+      "image": "https://images.bose.com/qc45.jpg",
+      "available": true,
+      "slug": "bose-qc45"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 6,
+    "fields": {
+      "name": "Logitech MX Master 3S",
+      "description": "Souris sans fil ergonomique Logitech MX Master 3S, rechargeable.",
+      "price": "109.00",
+      "stock": 30,
+      "category": 3,
+      "image": "https://images.logitech.com/mx-master-3s.jpg",
+      "available": true,
+      "slug": "logitech-mx-master-3s"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 7,
+    "fields": {
+      "name": "HP Pavilion 15",
+      "description": "PC portable HP Pavilion 15, Intel i5, 8 Go RAM, 512 Go SSD.",
+      "price": "799.00",
+      "stock": 12,
+      "category": 1,
+      "image": "https://images.hp.com/pavilion-15.jpg",
+      "available": true,
+      "slug": "hp-pavilion-15"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 8,
+    "fields": {
+      "name": "Google Pixel 7",
+      "description": "Smartphone Google Pixel 7, 128 Go, écran OLED, double caméra.",
+      "price": "649.00",
+      "stock": 14,
+      "category": 2,
+      "image": "https://images.google.com/pixel-7.jpg",
+      "available": true,
+      "slug": "google-pixel-7"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 9,
+    "fields": {
+      "name": "Clavier mécanique Keychron K2",
+      "description": "Clavier mécanique sans fil Keychron K2, rétroéclairé RGB.",
+      "price": "89.00",
+      "stock": 22,
+      "category": 3,
+      "image": "https://images.keychron.com/k2.jpg",
+      "available": true,
+      "slug": "keychron-k2"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 10,
+    "fields": {
+      "name": "Lenovo ThinkPad X1 Carbon",
+      "description": "Ultrabook Lenovo ThinkPad X1 Carbon Gen 10, Intel i7, 16 Go RAM, 1 To SSD.",
+      "price": "1899.00",
+      "stock": 8,
+      "category": 1,
+      "image": "https://images.lenovo.com/thinkpad-x1-carbon.jpg",
+      "available": true,
+      "slug": "thinkpad-x1-carbon"
+    }
+  }
+] 

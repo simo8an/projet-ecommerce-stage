@@ -1,0 +1,29 @@
+{% extends 'base/base.html' %}
+{% block title %}Mes commandes - Boutique Informatique{% endblock %}
+{% block content %}
+    <h1>Mes commandes</h1>
+    {% if orders %}
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Commande</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.created_at|date:"d/m/Y H:i" }}</td>
+                    <td>{{ order.total_price }} dh</td>
+                    <td>{{ order.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Vous n'avez pas encore passé de commande.</p>
+    {% endif %}
+{% endblock %} 

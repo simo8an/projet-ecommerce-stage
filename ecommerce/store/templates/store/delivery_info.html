@@ -1,0 +1,110 @@
+{% extends 'base/base.html' %}
+{% block title %}Informations de livraison{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Progress Bar -->
+            <div class="progress mb-4" style="height: 8px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: 33%">Panier</div>
+                <div class="progress-bar bg-success" role="progressbar" style="width: 33%">Paiement</div>
+                <div class="progress-bar bg-primary" role="progressbar" style="width: 34%">Livraison</div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="alert alert-info mb-4">
+                <h6><i class="fas fa-shopping-cart me-2"></i>Résumé de votre commande</h6>
+                <p class="mb-1"><strong>Total:</strong> {{ total }} DH</p>
+                <p class="mb-0"><strong>Articles:</strong> {{ cart_items.count }}</p>
+            </div>
+
+            <!-- Delivery Form -->
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-truck me-2"></i>Informations de livraison</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Personal Information -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="first_name" class="form-label">Prénom *</label>
+                                    <input type="text" class="form-control" id="first_name" name="first_name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="last_name" class="form-label">Nom *</label>
+                                    <input type="text" class="form-control" id="last_name" name="last_name" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone_number" class="form-label">Numéro de téléphone *</label>
+                            <input type="text" class="form-control" id="phone_number" name="phone_number" placeholder="+212 6 12 34 56 78" required>
+                        </div>
+
+                        <!-- Address Information -->
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Adresse complète *</label>
+                            <input type="text" class="form-control" id="address" name="address" placeholder="123 Rue Mohammed V, Quartier..." required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="city" class="form-label">Ville *</label>
+                                    <input type="text" class="form-control" id="city" name="city" placeholder="Casablanca" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="state" class="form-label">Région/État *</label>
+                                    <input type="text" class="form-control" id="state" name="state" placeholder="Casablanca-Settat" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="zip_code" class="form-label">Code postal *</label>
+                                    <input type="text" class="form-control" id="zip_code" name="zip_code" placeholder="20000" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="country" class="form-label">Pays *</label>
+                                    <input type="text" class="form-control" id="country" name="country" value="Maroc" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="mb-3">
+                            <label for="delivery_instructions" class="form-label">Instructions de livraison (optionnel)</label>
+                            <textarea class="form-control" id="delivery_instructions" name="delivery_instructions" rows="3" placeholder="Code d'accès, étage, instructions spéciales..."></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check me-2"></i>Confirmer la commande
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

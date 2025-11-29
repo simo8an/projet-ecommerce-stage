@@ -1,0 +1,508 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block title %}Nos Produits - Start Consulting{% endblock %}
+{% block content %}
+
+<!-- Products Header -->
+<section class="products-header">
+    <div class="container">
+        <div class="header-content">
+            <h1>Nos Produits High-Tech</h1>
+            <p>Découvrez notre sélection d'équipements professionnels au meilleur prix</p>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section">
+    <div class="container">
+        {% if not user.is_authenticated %}
+        <div class="auth-notice">
+            <div class="notice-content">
+                <i class="fas fa-info-circle"></i>
+                <p>Vous devez être connecté pour utiliser le panier</p>
+                <div class="notice-buttons">
+                    <a href="{% url 'login' %}" class="btn btn-primary">Se connecter</a>
+                    <a href="{% url 'register' %}" class="btn btn-secondary">S'inscrire</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <a href="{% url 'product_detail' product.id %}">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x200?text=Pas+de+photo" alt="Image par défaut">
+                        {% endif %}
+                    </a>
+                    <div class="product-overlay">
+                        <a href="{% url 'product_detail' product.id %}" class="view-details">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="product-price">{{ product.price }} DH</div>
+                    <button class="btn-add-cart" type="button" data-product-id="{{ product.id }}">
+                        <span class="btn-text">{% if user.is_authenticated %}Ajouter au panier{% else %}Se connecter pour acheter{% endif %}</span>
+                        <span class="btn-loading hidden">Ajout en cours...</span>
+                        <span class="btn-success hidden">✓ Ajouté !</span>
+                        <span class="btn-error hidden">Erreur</span>
+                    </button>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-products">
+                <i class="fas fa-box-open"></i>
+                <p>Aucun produit disponible pour le moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Toast notification -->
+<div id="toast" class="toast-notification">
+    <div class="toast-content">
+        <span class="mr-2">✓</span>
+        <span id="toast-message">Produit ajouté au panier !</span>
+    </div>
+</div>
+
+<style>
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Products Header */
+.products-header {
+    background: white;
+    color: #1a237e;
+    padding: 60px 0;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.header-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #1a237e;
+}
+
+.header-content p {
+    font-size: 1.2rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Products Section */
+.products-section {
+    padding: 60px 0;
+    background: #f8f9fa;
+}
+
+.auth-notice {
+    background: linear-gradient(45deg, #fff3cd, #ffeaa7);
+    border: 1px solid #ffc107;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.notice-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.notice-content i {
+    font-size: 2rem;
+    color: #856404;
+}
+
+.notice-content p {
+    color: #856404;
+    font-weight: 600;
+    margin: 0;
+}
+
+.notice-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #64b5f6, #42a5f5);
+    color: white;
+    box-shadow: 0 4px 15px rgba(100, 181, 246, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100, 181, 246, 0.6);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #1a237e;
+    border: 2px solid #1a237e;
+}
+
+.btn-secondary:hover {
+    background: #1a237e;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 35, 126, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+.view-details {
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.product-name {
+    font-size: 1.2rem;
+    color: #1a237e;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    color: #64b5f6;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.btn-add-cart {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #4caf50, #66bb6a);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-add-cart:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+.btn-add-cart:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-add-cart.loading {
+    background: #f59e0b !important;
+}
+
+.btn-add-cart.success {
+    background: #059669 !important;
+    box-shadow: 0 0 20px rgba(5, 150, 105, 0.5) !important;
+}
+
+.btn-add-cart.error {
+    background: #dc2626 !important;
+}
+
+.hidden {
+    display: none;
+}
+
+.no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #666;
+}
+
+.no-products i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.no-products p {
+    font-size: 1.2rem;
+}
+
+/* Toast Notification */
+.toast-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4caf50;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    max-width: 300px;
+}
+
+.toast-notification.show {
+    transform: translateX(0);
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    
+    .auth-notice {
+        margin: 0 1rem 2rem 1rem;
+    }
+    
+    .toast-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        transform: translateY(-100%);
+    }
+    
+    .toast-notification.show {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content h1 {
+        font-size: 2rem;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait a bit for base.html scripts to load
+    setTimeout(() => {
+        // Initialize cart buttons
+        initializeCartButtons();
+        
+        // Initialize cart badge
+        if (typeof updateCartBadge === 'function') {
+            updateCartBadge();
+        }
+    }, 100);
+});
+
+function initializeCartButtons() {
+    document.querySelectorAll('.btn-add-cart').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if (btn.disabled) return;
+            
+            // Check if user is authenticated
+            const isAuthenticated = '{{ user.is_authenticated }}' === 'True';
+            if (!isAuthenticated) {
+                window.location.href = "{% url 'login' %}";
+                return;
+            }
+            
+            const productId = btn.getAttribute('data-product-id');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoading = btn.querySelector('.btn-loading');
+            const btnSuccess = btn.querySelector('.btn-success');
+            const btnError = btn.querySelector('.btn-error');
+            
+            // Show loading state
+            btn.disabled = true;
+            btn.classList.add('loading');
+            btnText.classList.add('hidden');
+            btnLoading.classList.remove('hidden');
+            
+            // Send AJAX request
+            fetch("{% url 'ajax_add_to_cart' %}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: 'product_id=' + encodeURIComponent(productId)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erreur réseau: ' + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    // Success state
+                    btn.classList.remove('loading');
+                    btn.classList.add('success');
+                    btnLoading.classList.add('hidden');
+                    btnSuccess.classList.remove('hidden');
+                    
+                    // Update cart badge
+                    updateCartBadge();
+                    
+                    // Show toast notification
+                    showToast('Produit ajouté au panier !', 'success');
+                    
+                    // Reset button after delay
+                    setTimeout(() => {
+                        btn.classList.remove('success');
+                        btnSuccess.classList.add('hidden');
+                        btnText.classList.remove('hidden');
+                        btn.disabled = false;
+                    }, 2000);
+                    
+                } else {
+                    throw new Error(data.error || 'Erreur inconnue');
+                }
+            })
+            .catch(error => {
+                // Error state
+                btn.classList.remove('loading');
+                btn.classList.add('error');
+                btnLoading.classList.add('hidden');
+                btnError.classList.remove('hidden');
+                
+                // Show error toast
+                showToast('Erreur: ' + error.message, 'error');
+                
+                // Reset button after delay
+                setTimeout(() => {
+                    btn.classList.remove('error');
+                    btnError.classList.add('hidden');
+                    btnText.classList.remove('hidden');
+                    btn.disabled = false;
+                }, 3000);
+            });
+        });
+    });
+}
+
+function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    
+    // Update message and style
+    toastMessage.textContent = message;
+    toast.className = `toast-notification ${type === 'success' ? 'success' : 'error'}`;
+    
+    // Show toast
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 100);
+    
+    // Hide toast after 3 seconds
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3000);
+}
+</script>
+
+{% endblock %} 

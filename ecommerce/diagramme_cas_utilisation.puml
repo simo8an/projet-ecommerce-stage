@@ -1,0 +1,88 @@
+@startuml Diagramme de Cas d'Utilisation - E-commerce Django
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Visiteur" as V
+actor "Client" as C
+actor "Client Connecté" as CC
+actor "Administrateur" as A
+
+rectangle "Système E-commerce" {
+    usecase "Consulter les produits" as UC1
+    usecase "Rechercher des produits" as UC2
+    usecase "Voir les détails d'un produit" as UC3
+    usecase "Parcourir par catégorie" as UC4
+    usecase "S'inscrire" as UC5
+    usecase "Se connecter" as UC6
+    usecase "Se déconnecter" as UC7
+    usecase "Ajouter au panier" as UC8
+    usecase "Voir le panier" as UC9
+    usecase "Modifier le panier" as UC10
+    usecase "Vider le panier" as UC11
+    usecase "Passer une commande" as UC12
+    usecase "Saisir les informations de paiement" as UC13
+    usecase "Saisir les informations de livraison" as UC14
+    usecase "Confirmer la commande" as UC15
+    usecase "Voir l'historique des commandes" as UC16
+    usecase "Suivre le statut de livraison" as UC17
+    usecase "Contacter le support" as UC18
+    usecase "Gérer les produits" as UC19
+    usecase "Gérer les catégories" as UC20
+    usecase "Gérer les commandes" as UC21
+    usecase "Gérer les utilisateurs" as UC22
+}
+
+' Relations pour les visiteurs
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+V --> UC5
+V --> UC6
+
+' Relations pour les clients
+C --> UC1
+C --> UC2
+C --> UC3
+C --> UC4
+C --> UC6
+C --> UC7
+
+' Relations pour les clients connectés
+CC --> UC1
+CC --> UC2
+CC --> UC3
+CC --> UC4
+CC --> UC7
+CC --> UC8
+CC --> UC9
+CC --> UC10
+CC --> UC11
+CC --> UC12
+CC --> UC13
+CC --> UC14
+CC --> UC15
+CC --> UC16
+CC --> UC17
+CC --> UC18
+
+' Relations pour l'administrateur
+A --> UC1
+A --> UC2
+A --> UC3
+A --> UC4
+A --> UC19
+A --> UC20
+A --> UC21
+A --> UC22
+
+' Relations d'inclusion et d'extension
+UC12 ..> UC13 : <<include>>
+UC12 ..> UC14 : <<include>>
+UC12 ..> UC15 : <<include>>
+UC8 ..> UC9 : <<extend>>
+UC10 ..> UC9 : <<extend>>
+UC11 ..> UC9 : <<extend>>
+
+@enduml 

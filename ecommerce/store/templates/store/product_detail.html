@@ -1,0 +1,24 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ product.name }} - Boutique Informatique{% endblock %}
+{% block content %}
+  <div class="product-detail">
+    <div class="product-detail-img">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      {% else %}
+        <img src="https://via.placeholder.com/300x200?text=Pas+de+photo" alt="Image par défaut">
+      {% endif %}
+    </div>
+    <div class="product-detail-info">
+      <h2>{{ product.name }}</h2>
+      <div class="price">{{ product.price }} dh</div>
+      <p>{{ product.description }}</p>
+      <p><strong>Stock disponible :</strong> {{ product.stock }}</p>
+      <form method="post" action="{% url 'add_to_cart' product.id %}">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+        <button type="submit" class="btn btn-primary w-100">Ajouter au panier</button>
+      </form>
+    </div>
+  </div>
+{% endblock %} 
